@@ -1,0 +1,36 @@
+{
+  "name": "demoqa_bookstore",
+  "version": "1.0.0",
+  "description": "DemoQA Book Store UI and API test framework",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "bdd:generate": "bddgen",
+    "test": "npm run bdd:generate && playwright test",
+    "test:ui": "npm run bdd:generate && playwright test --project=chromium --project=auth-chromium",
+    "test:api": "playwright test -c playwright.api.config.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "report": "allure generate allure-results --clean -o allure-report",
+    "runner": "ts-node scripts/run-tests.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.10.1",
+    "@typescript-eslint/eslint-plugin": "^8.48.0",
+    "@typescript-eslint/parser": "^8.48.0",
+    "allure-playwright": "^3.15.0",
+    "dotenv": "^18.0.0",
+    "eslint": "^9.39.1",
+    "playwright-bdd": "^9.2.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
